@@ -1,4 +1,6 @@
 import os
+from google.genai import types
+
 def write_file(working_directory: str, file_path: str, content: str) -> str:
     abs_path = os.path.abspath(working_directory)
     full_path = os.path.join(abs_path, file_path)
@@ -12,3 +14,4 @@ def write_file(working_directory: str, file_path: str, content: str) -> str:
     with open(full_path, "w") as f:
         f.write(content)
     return f'Successfully wrote to "{file_path}" ({len(content)} characters written)'
+

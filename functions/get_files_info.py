@@ -1,4 +1,6 @@
 import os
+from google.genai import types
+
 def get_files_info(working_directory: str, directory: str = ".") -> str:
     abs_path = os.path.abspath(working_directory)
     full_path = os.path.join(abs_path, directory)#
@@ -20,3 +22,17 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
                 string_list.append(f"-{name}: file_size={size}, is_dir={is_directory}")
 
     return "\n".join(string_list)
+
+schema_get_files_info = types.FunctionDeclaration(
+    name="get_files_info",
+    description="Lists files in a specified directory relative to the working directory, providing file size and directory status",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "directory": types.Schema(
+                type=types.Type.STRING,
+                description="Directory path to list files from, relative to the working directory (default is the working directory itself)",
+            ),
+        },
+    ),
+)

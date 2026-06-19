@@ -1,5 +1,6 @@
 import os
 from config import *
+from google.genai import types
 
 def get_file_content(working_directory: str, file_path: str) -> str:
     abs_path = os.path.abspath(working_directory)
@@ -15,3 +16,4 @@ def get_file_content(working_directory: str, file_path: str) -> str:
         if f.read(1):
             content += f'[...File "{file_path}" truncated at {MAX_CHARS} characters]'    
     return content
+
