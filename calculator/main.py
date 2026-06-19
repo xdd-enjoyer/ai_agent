@@ -1,5 +1,5 @@
 import sys
-from workspace.ai_agent.calculator.pkg.calculator import Calculator
+from pkg.calculator import Calculator
 from pkg.render import format_json_output
 
 
